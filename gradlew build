@@ -1,0 +1,9 @@
+# В папке проекта:
+gradlew build          # готовый jar появится в build/libs/
+
+# GitHub:
+git init
+git add .
+git commit -m "MyClient 1.21.4"
+git remote add origin https://github.com/ТВОЙ_НИК/MyClient.git
+git push -u origin main

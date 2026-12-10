@@ -1,0 +1,28 @@
+name: Build Mod
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+
+      - name: Установить Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Сборка
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Загрузить готовый jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyClient
+          path: build/libs/*.jar
+          
